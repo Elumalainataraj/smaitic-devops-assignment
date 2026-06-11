@@ -1,0 +1,58 @@
+{
+  "title": "NodeJS API Dashboard",
+  "uid": "nodejs-api",
+  "timezone": "browser",
+  "schemaVersion": 16,
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU Usage",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "rate(container_cpu_usage_seconds_total{container='nodejs-api'}[5m])"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Memory Usage",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "container_memory_usage_bytes{container='nodejs-api'}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Request Rate",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "rate(http_requests_total{job='nodejs-api'}[5m])"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Response Time",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "rate(http_request_duration_seconds_sum{job='nodejs-api'}[5m])"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Pod Restarts",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "kube_pod_container_status_restarts_total{container='nodejs-api'}"
+        }
+      ]
+    }
+  ]
+}
